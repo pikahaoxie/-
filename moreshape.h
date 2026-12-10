@@ -12,6 +12,7 @@ class Circle:public Shape {
         double getMjAnswer() const override; // 获取正确答案（面积）
         double getZcAnswer() const override; // 获取正确答案（周长）
         void printquestion() const override; // 打印问题
+        std::string getQuestionInfo() const override; // 返回题目描述文本（供写入文件）
 
 };
 
@@ -25,6 +26,7 @@ class Rectangle:public Shape {
         double getMjAnswer() const override; // 获取正确答案（面积）
         double getZcAnswer() const override; // 获取正确答案（周长）
         void printquestion() const override; // 打印问题
+        std::string getQuestionInfo() const override; // 返回题目描述文本（供写入文件）
 };
 
 class Square:public Shape {
@@ -36,6 +38,7 @@ class Square:public Shape {
         double getMjAnswer() const override; // 获取正确答案（面积）
         double getZcAnswer() const override; // 获取正确答案（周长）
         void printquestion() const override; // 打印问题
+        std::string getQuestionInfo() const override; // 返回题目描述文本（供写入文件）
 };
 
 class Triangle:public Shape {
@@ -49,6 +52,7 @@ class Triangle:public Shape {
         double getMjAnswer() const override; // 获取正确答案（面积）
         double getZcAnswer() const override; // 获取正确答案（周长）
         void printquestion() const override; // 打印问题
+        std::string getQuestionInfo() const override; // 返回题目描述文本（供写入文件）
 };
 
 class Trapezoid:public Shape {
@@ -62,5 +66,6 @@ class Trapezoid:public Shape {
         double getMjAnswer() const override; // 获取正确答案（面积）
         double getZcAnswer() const override; // 获取正确答案（周长）
         void printquestion() const override; // 打印问题
+        std::string getQuestionInfo() const override; // 返回题目描述文本（供写入文件）
 };
 #endif

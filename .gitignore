@@ -33,3 +33,8 @@ venv/
 # 环境变量与密钥
 .env
 .env.*
+
+# 程序运行时生成的数据
+wrong.txt
+questions.txt
+record.txt

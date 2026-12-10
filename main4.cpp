@@ -1,21 +1,36 @@
-// 实验4 题目1：简单几何图形题库系统（多态性与虚函数）
+// 实验4 题目1：简单几何图形题库系统（多态性与虚函数 + 文件流读写）
 // 基类 Shape 定义虚函数接口，5 个子类（正方形/长方形/圆形/三角形/梯形）各自实现面积与周长计算
 // 题库类 QuestionBank 组合 vector<Shape*>（基类指针动态数组）统一管理多种图形题目
-// 测试入口：菜单提示 → 输入题目数 → 随机出题 → 逐题输入面积/周长 → 判分 → 成绩汇总 → 回看
+// 文件读写：启动时读取 wrong.txt 显示历史错题（ifstream），练习后把本次错题
+//           追加写入 wrong.txt（ofstream + ios::app），历史错题一直保留可查看
 #include <iostream>
 #include <cstdlib>
 #include <ctime>
+#include <fstream>
 #include "questionbank.h"
 
 using namespace std;
 
 int main() {
-    srand((unsigned int)time(0));   // 随机种子：保证每次运行生成的题目不同
+
+    srand(static_cast<unsigned int>(time(0))); // 设置随机数种子
 
     cout << "==============================================" << endl;
-    cout << "     欢迎使用【几何图形练习系统】实验四      " << endl;
+    cout << "     欢迎使用【几何图形练习系统】     " << endl;
     cout << "  题目类型：正方形 / 长方形 / 圆形 / 三角形 / 梯形" << endl;
     cout << "==============================================" << endl;
+
+    // 【从外部读】启动时查看历史错题（文件流 ifstream）
+    ifstream fin("wrong.txt");
+    if (fin) {
+        cout << "----- 历史错题 -----" << endl;
+        string line;
+        while (getline(fin, line)) {
+            cout << line << endl;
+        }
+        fin.close();
+        cout << "-------------------" << endl;
+    }
 
     QuestionBank bank;                     // 创建题库对象（组合关系：题库拥有题目）
 
@@ -31,8 +46,10 @@ int main() {
     cout << endl << "----- 开始答题 -----" << endl;
     bank.startQuiz();                      // 逐题：显示图形 → 输入面积和周长 → 自动判分
 
-    cout << endl << "----- 题目回看 -----" << endl;
-    bank.reviewQuestions();                // 回看所有题目及答案
+    cout << endl << "----- 错题回顾（可重做） -----" << endl;
+    bank.reviewWrongQuestions();           // 错题回顾：错题本里的原题重做，答对自动移除并更新成绩
+
+    bank.saveWrongToFile("wrong.txt");
 
     cout << endl << "练习结束，谢谢使用！" << endl;
     return 0;
